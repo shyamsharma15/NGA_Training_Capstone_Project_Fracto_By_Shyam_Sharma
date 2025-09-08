@@ -1,0 +1,94 @@
+<div class="container my-4">
+  <div class="card shadow-lg border-0 rounded-3">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">
+        <span *ngIf="appt">⚙️ Manage Appointment #{{ appt.appointmentId }}</span>
+        <span *ngIf="!appt">➕ Create Appointment (Admin)</span>
+      </h4>
+    </div>
+
+    <div class="card-body">
+      <!-- Loading -->
+      <div *ngIf="loading" class="alert alert-info text-center">
+        <div class="spinner-border text-primary me-2" role="status"></div>
+        Loading appointment details...
+      </div>
+
+      <!-- Form -->
+      <form (ngSubmit)="save()" *ngIf="!loading">
+        <!-- User -->
+        <div class="mb-3">
+          <label class="form-label">👤 User</label>
+          <select class="form-select" [(ngModel)]="userId" name="userId" required>
+            <option [value]="0">-- Select user --</option>
+            <option *ngFor="let u of users" [value]="u.userId">
+              {{ u.username }} (id: {{ u.userId }})
+            </option>
+          </select>
+        </div>
+
+        <!-- Doctor -->
+        <div class="mb-3">
+          <label class="form-label">🩺 Doctor</label>
+          <select class="form-select" [(ngModel)]="doctorId" name="doctorId" required>
+            <option [value]="0">-- Select doctor --</option>
+            <option *ngFor="let d of doctors" [value]="d.doctorId">
+              {{ d.name }} ({{ d.city }})
+            </option>
+          </select>
+        </div>
+
+        <!-- Date -->
+        <div class="mb-3">
+          <label class="form-label">📅 Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="date"
+            name="date"
+            required
+          />
+        </div>
+
+        <!-- Time Slot -->
+        <div class="mb-3">
+          <label class="form-label">⏰ Time Slot</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="timeSlot"
+            name="timeSlot"
+            placeholder="e.g. 09:00 AM - 09:30 AM"
+            required
+          />
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+          <label class="form-label">📌 Status</label>
+          <select class="form-select" [(ngModel)]="status" name="status" required>
+            <option>Booked</option>
+            <option>Confirmed</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-between mt-4">
+          <button type="submit" class="btn btn-success px-4">
+            💾 Save
+          </button>
+          <button
+            type="button"
+            class="btn btn-danger px-4"
+            (click)="cancel()"
+            [disabled]="!appt"
+          >
+            ❌ Cancel Appointment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+  

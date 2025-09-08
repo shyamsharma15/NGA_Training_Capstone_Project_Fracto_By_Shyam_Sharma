@@ -1,0 +1,50 @@
+<div class="login-container card shadow">
+  <div class="card-body">
+    <h3 class="card-title text-center mb-4">Welcome Back ! Login</h3>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+      <!-- Username -->
+      <div class="form-group mb-3">
+        <input
+          type="text"
+          formControlName="username"
+          class="form-control"
+          placeholder="Enter Username"
+        />
+        <div *ngIf="submitted && f['username'].errors" class="text-danger mt-1 small">
+          <div *ngIf="f['username'].errors['required']">Username is required</div>
+          <div *ngIf="f['username'].errors['minlength']">Minimum 3 characters</div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group mb-3">
+        <input
+          type="password"
+          formControlName="password"
+          class="form-control"
+          placeholder="Enter Password"
+        />
+        <div *ngIf="submitted && f['password'].errors" class="text-danger mt-1 small">
+          <div *ngIf="f['password'].errors['required']">Password is required</div>
+          <div *ngIf="f['password'].errors['minlength']">Minimum 6 characters</div>
+        </div>
+      </div>
+
+      <!-- Error message -->
+      <div *ngIf="errorMessage" class="alert alert-danger py-2 text-center">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+
+    <!-- Register link -->
+    <div class="text-center mt-3">
+      <a routerLink="/register" class="text-decoration-none">Don't have an account? Register</a>
+    </div>
+  </div>
+</div>
+

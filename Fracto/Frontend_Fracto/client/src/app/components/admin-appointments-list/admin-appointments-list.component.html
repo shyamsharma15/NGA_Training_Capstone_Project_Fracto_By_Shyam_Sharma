@@ -1,0 +1,76 @@
+<div class="container my-4">
+  <div class="card shadow-lg border-0 rounded-3">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">📅 All Appointments (Admin)</h4>
+      <span class="badge bg-light text-dark px-3 py-2">{{ appointments.length }} Total</span>
+    </div>
+
+    <div class="card-body">
+      <!-- Loading -->
+      <div *ngIf="loading" class="alert alert-info text-center">
+        <div class="spinner-border text-primary me-2" role="status"></div>
+        Loading appointments...
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="error" class="alert alert-danger text-center">
+        ❌ {{ error }}
+      </div>
+
+      <!-- Empty -->
+      <div *ngIf="!loading && appointments.length === 0" class="alert alert-warning text-center">
+        ⚠️ No appointments found.
+      </div>
+
+      <!-- Appointments Table -->
+      <div *ngIf="appointments.length > 0" class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Patient</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of appointments; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>
+                <strong>{{ a.doctorName }}</strong>
+              </td>
+              <td>{{ a.appointmentDate | date:'mediumDate' }}</td>
+              <td>{{ a.timeSlot }}</td>
+              <td>{{ a.userName }}</td>
+              <td>
+                <span 
+                  class="badge"
+                  [ngClass]="{
+                    'bg-success': a.status === 'Confirmed',
+                    'bg-danger': a.status === 'Cancelled',
+                    'bg-warning text-dark': a.status === 'Pending'
+                  }">
+                  {{ a.status }}
+                </span>
+              </td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="view(a.appointmentId)">
+                  👁 View
+                </button>
+                <button 
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="cancel(a.appointmentId)" 
+                  [disabled]="a.status === 'Cancelled'">
+                  ❌ Cancel
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

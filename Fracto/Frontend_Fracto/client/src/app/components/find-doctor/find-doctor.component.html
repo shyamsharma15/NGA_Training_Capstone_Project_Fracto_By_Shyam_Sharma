@@ -1,0 +1,64 @@
+<div class="container my-4">
+  <h2 class="mb-4 text-success">🔍 Find a Doctor</h2>
+
+  <form class="row g-3 align-items-end mb-4" (ngSubmit)="search()">
+    <div class="col-md-3">
+      <label class="form-label">City</label>
+      <select class="form-select" [(ngModel)]="city" name="city">
+        <option value="">-- Any City --</option>
+        <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Specialist</label>
+      <select class="form-select" [(ngModel)]="specializationId" name="specializationId">
+        <option [value]="0">-- Any --</option>
+        <option *ngFor="let s of specializations" [value]="s.specializationId">{{ s.specializationName }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-control" [(ngModel)]="date" name="date" />
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Min Rating</label>
+      <select class="form-select" [(ngModel)]="minRating" name="minRating">
+        <option [value]="0">Any</option>
+        <option [value]="1">1+</option>
+        <option [value]="2">2+</option>
+        <option [value]="3">3+</option>
+        <option [value]="4">4+</option>
+      </select>
+    </div>
+
+    <div class="col-md-2 d-grid">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  <div *ngIf="loading" class="alert alert-info">Searching doctors...</div>
+  <div *ngIf="!loading && tried && results.length === 0" class="alert alert-danger">
+    No doctors found.
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4" *ngFor="let d of results">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ d.name }}</h5>
+          <p class="card-text text-muted">
+            {{ d.city }} · {{ d.specializationName }}
+          </p>
+          <p class="card-text">⭐ {{ d.rating }}</p>
+          <button class="btn btn-outline-success w-100" (click)="viewSlots(d.doctorId)">
+            View Slots
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

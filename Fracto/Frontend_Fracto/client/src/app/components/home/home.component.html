@@ -1,0 +1,51 @@
+<section class="hero">
+  <div class="overlay"></div>
+  <div class="wrap hero-inner">
+    <div class="left">
+      <h1>Book trusted doctors near you — fast</h1>
+      <p class="lead">Search by city, specialist & date. See available slots and book in seconds.</p>
+      <div class="cta-row">
+        <a class="btn primary" routerLink="/find">Find a Doctor</a>
+        <a class="btn ghost" routerLink="/register">Create Account</a>
+      </div>
+      <div class="trust">Trusted by <strong>1000+</strong> patients</div>
+    </div>
+
+    <div class="right">
+      <div class="card-cta">
+        <h3>Quick search</h3>
+        <form class="quick-search" (submit)="$event.preventDefault()">
+          <input placeholder="City (e.g. Mumbai)" />
+          <select>
+            <option>Any specialist</option>
+            <option>Cardiologist</option>
+            <option>Dermatologist</option>
+          </select>
+          <button class="btn small" type="button" routerLink="/find">Search</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features wrap">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="feature">
+      <div class="num">1</div>
+      <h4>Choose city & specialist</h4>
+      <p>Filter doctors by location and specialization.</p>
+    </div>
+    <div class="feature">
+      <div class="num">2</div>
+      <h4>Pick an available slot</h4>
+      <p>See real-time available time slots.</p>
+    </div>
+    <div class="feature">
+      <div class="num">3</div>
+      <h4>Confirm & get reminders</h4>
+      <p>Receive a confirmation after booking.</p>
+    </div>
+  </div>
+</section>
+

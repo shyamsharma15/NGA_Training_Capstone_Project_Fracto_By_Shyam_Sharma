@@ -1,0 +1,187 @@
+// .hero {
+//   background: linear-gradient(90deg, #ffffff 0%, #f4fbff 100%);
+//   .hero-inner { max-width: 1100px; margin: 36px auto; display:flex; gap:28px; align-items:center; padding: 24px; }
+//   .left { flex:1;
+//     h1 { font-size: 32px; margin-bottom: 12px; }
+//     .lead { color: #555; margin-bottom: 14px; }
+//     .cta-row { display:flex; gap:10px; margin-bottom:10px; }
+//     .trust { color:#666; margin-top: 12px; }
+//   }
+//   .right { width: 320px;
+//     .card-cta { background: white; padding: 16px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+//       h3 { margin: 0 0 8px 0; }
+//       .quick-search { display:flex; flex-direction:column; gap:8px; input, select { padding:8px; border-radius:6px; border:1px solid #ddd; } }
+//       .btn.small { padding:8px 12px; }
+//     }
+//   }
+// }
+
+// .features {
+//   max-width: 1100px;
+//   margin: 32px auto;
+//   h2 { margin-bottom: 12px; }
+//   .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+//   .feature { background: white; padding: 14px; border-radius: 10px; border: 1px solid #eee; text-align:center;
+//     .num { font-size:20px; font-weight:700; background:#f1f8ff; width:46px; height:46px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; margin-bottom:8px; }
+//   }
+// }
+
+// /* responsive */
+// @media (max-width: 880px) {
+//   .hero .hero-inner { flex-direction: column; align-items: stretch; }
+//   .features .grid { grid-template-columns: 1fr; }
+//   .right { width:100%; }
+// }
+
+
+
+.hero {
+  background: url('https://www.shutterstock.com/image-photo/best-doctor-dedicated-banner-600nw-2462760609.jpg') no-repeat center center/cover;
+  position: relative;
+  color: #fff;
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 120, 212, 0.6);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 36px auto;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    padding: 48px 24px;
+  }
+
+  .left {
+    flex: 1;
+    h1 {
+      font-size: 38px;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #f0f0f0;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .trust {
+      margin-top: 14px;
+      font-weight: 500;
+    }
+  }
+
+  .right {
+    width: 340px;
+    .card-cta {
+      background: #fff;
+      color: #333;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+      h3 {
+        margin: 0 0 10px 0;
+        color: #0078d4;
+      }
+
+      .quick-search {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        input, select {
+          padding: 10px;
+          border-radius: 6px;
+          border: 1px solid #ccc;
+          transition: border 0.2s;
+          &:focus {
+            border: 1px solid #0078d4;
+            outline: none;
+          }
+        }
+
+        .btn.small {
+          padding: 10px 14px;
+          background: #0078d4;
+          color: #fff;
+          border-radius: 6px;
+          font-weight: 600;
+          &:hover {
+            background: #005a9e;
+          }
+        }
+      }
+    }
+  }
+}
+
+.features {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 0 24px;
+
+  h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 26px;
+    color: #0078d4;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .feature {
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border-color: #0078d4;
+    }
+
+    .num {
+      font-size: 20px;
+      font-weight: 700;
+      background: #e6f4ff;
+      color: #0078d4;
+      width: 50px;
+      height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+/* responsive */
+@media (max-width: 880px) {
+  .hero .hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .features .grid {
+    grid-template-columns: 1fr;
+  }
+  .right {
+    width: 100%;
+  }
+}

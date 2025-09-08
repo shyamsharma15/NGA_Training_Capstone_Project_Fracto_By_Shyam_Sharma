@@ -1,0 +1,52 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#0078d4"></circle>
+        <text x="12" y="16" text-anchor="middle" font-size="10" fill="white">F</text>
+      </svg>
+      <span class="brand-text">Fracto</span>
+    </a>
+
+    <nav class="nav-desktop">
+      <a routerLink="/find" routerLinkActive="active">Find Doctor</a>
+      <a routerLink="/appointments" routerLinkActive="active">My Appointments</a>
+      <a routerLink="/admin/appointments" routerLinkActive="active">Admin</a>
+
+      <!-- my user area with logout button  -->
+     
+      <div class="user-area d-flex align-items-center gap-3" *ngIf="currentUser; else loggedOut">
+  <img *ngIf="getProfileImageUrl()" 
+       [src]="getProfileImageUrl()" 
+       class="rounded-circle border" 
+       alt="avatar" width="40" height="40" />
+  <span class="fw-semibold text-dark">Welcome, {{ currentUser.username }}</span>
+  <button class="btn btn-outline-danger btn-sm px-3" (click)="logout()">
+    <i class="bi bi-box-arrow-right"></i> Logout
+  </button>
+</div>
+
+
+      <ng-template #loggedOut>
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+        <a routerLink="/register" class="cta" routerLinkActive="active">Register</a>
+      </ng-template>
+
+    </nav>
+
+    <button class="hamburger" type="button" (click)="toggleMenu()" aria-label="Toggle menu">
+      <span [class.open]="menuOpen"></span>
+      <span [class.open]="menuOpen"></span>
+      <span [class.open]="menuOpen"></span>
+    </button>
+  </div>
+
+  <nav class="nav-mobile" *ngIf="menuOpen">
+    <a routerLink="/find" (click)="closeMenu()">Find Doctor</a>
+    <a routerLink="/appointments" (click)="closeMenu()">My Appointments</a>
+    <a routerLink="/admin/appointments" (click)="closeMenu()">Admin</a>
+    <a routerLink="/login" (click)="closeMenu()">Login</a>
+    <a routerLink="/register" class="cta" (click)="closeMenu()">Register</a>
+  </nav>
+</header>
+

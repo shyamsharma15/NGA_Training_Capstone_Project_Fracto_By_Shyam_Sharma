@@ -1,0 +1,45 @@
+.search-card {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 18px 22px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+
+  h2 { margin-bottom: 14px; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+
+  .field {
+    display: flex; flex-direction: column;
+    label { font-size: 13px; margin-bottom: 6px; color: #444; }
+    select, input[type="date"] {
+      padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;
+    }
+  }
+
+  .button-col button {
+    padding: 10px 16px; border: 0; border-radius: 8px;
+    background: #0078d4; color: #fff; cursor: pointer; font-weight: 600;
+  }
+  .button-col button:hover { background: #005fa8; }
+
+  .loading, .empty { margin-top: 16px; color: #666; }
+
+  .grid {
+    margin-top: 18px;
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .card {
+    border: 1px solid #eee; border-radius: 12px; padding: 12px 14px;
+    .title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+    .meta { color: #555; font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; }
+  }
+}

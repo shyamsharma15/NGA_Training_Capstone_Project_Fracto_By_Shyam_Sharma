@@ -1,0 +1,23 @@
+.admin-card {
+  max-width: 1000px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+
+  h2 { margin-bottom: 12px; }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+
+  .item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px; border: 1px solid #eee; border-radius: 8px;
+  }
+
+  .title { font-weight: 700; }
+  .meta { color: #666; font-size: 13px; }
+  .sub { color: #333; font-size: 13px; margin-bottom: 6px; }
+  .status { color: #555; font-size: 13px; margin-bottom: 6px; }
+  .actions button { margin-left: 8px; padding: 7px 10px; border-radius: 6px; border: 0; cursor: pointer; }
+}
